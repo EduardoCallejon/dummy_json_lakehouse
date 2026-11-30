@@ -18,7 +18,9 @@ def processar_csv(request):
     if not bucket_name:
         return {"erro": "Configure a variável BUCKET_NAME."}, 500
 
-    execution_id = f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{uuid4().hex}"
+    execution_time = datetime.now(timezone.utc)
+    execution_date = execution_time.strftime('%Y-%m-%d')
+    execution_id = f"{execution_time:%Y%m%dT%H%M%SZ}-{uuid4().hex}"
     bucket = storage.Client().bucket(bucket_name)
     arquivos = []
 
@@ -29,7 +31,7 @@ def processar_csv(request):
             arquivo = BytesIO()
             df.write_parquet(arquivo)
 
-            object_name = f"bronze/fakestore/{execution_id}/{endpoint}.parquet"
+            object_name = f"{execution_date}/{endpoint}-{execution_id}.parquet"
             bucket.blob(object_name).upload_from_string(
                 arquivo.getvalue(),
                 content_type="application/octet-stream",
