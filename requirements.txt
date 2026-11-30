@@ -1,0 +1,4 @@
+functions-framework>=3,<4
+google-cloud-storage>=3,<4
+polars>=1,<3
+requests
