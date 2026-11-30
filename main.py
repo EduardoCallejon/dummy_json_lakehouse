@@ -31,7 +31,7 @@ def processar_csv(request):
             arquivo = BytesIO()
             df.write_parquet(arquivo)
 
-            object_name = f"{execution_date}/{endpoint}-{execution_id}.parquet"
+            object_name = f"bronze/fakestore/{endpoint}/data_extracao={execution_date}/{endpoint}-{execution_id}.parquet"
             bucket.blob(object_name).upload_from_string(
                 arquivo.getvalue(),
                 content_type="application/octet-stream",
